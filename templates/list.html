@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Catalog — Items{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <h1 class="page-title create">List of all items</h1>
+    </div>
+
+    <div class="catalog-grid">
+        {% for i in items %}
+            <article class="item-card">
+                <div class="item-media {% if not i.photo %}item-media--empty{% endif %}">
+                    {% if i.photo %}
+                        <img src="{{ i.photo.url }}" alt="{{ i.title }}">
+                    {% else %}
+                        <span>No picture</span>
+                    {% endif %}
+                </div>
+
+                <div class="item-body">
+                    <span class="item-category">{{ i.category.name }}</span>
+                    <h2 class="item-title">{{ i.title }}</h2>
+
+                    <div class="item-footer">
+                        <span class="item-price">${{ i.price }}</span>
+                        {% if i.is_available %}
+                            <span class="badge badge--available">Available</span>
+                        {% else %}
+                            <span class="badge badge--unavailable">Unavailable</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <p>No items in the list</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
